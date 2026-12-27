@@ -4,4 +4,18 @@
     "local>timo-reymann/renovate-config",
     "local>timo-reymann/renovate-config//presets/ecosystems/go"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^Makefile$/"
+      ],
+      "matchStrings": [
+        "^HADOLINT_VERSION \\?= v?(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
+      ],
+      "datasourceTemplate": "github-releases",
+      "packageNameTemplate": "hadolint/hadolint",
+      "versioningTemplate": "semver"
+    }
+  ]
 }
