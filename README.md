@@ -1,5 +1,6 @@
 go-hadolint
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/go-hadolint)](https://github.com/timo-reymann/go-hadolint/blob/main/LICENSE)
 [![GitHub Actions](https://github.com/timo-reymann/go-hadolint/actions/workflows/test.yml/badge.svg)](https://github.com/timo-reymann/go-hadolint/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/tag/timo-reymann/go-hadolint?label=version)](https://github.com/timo-reymann/go-hadolint/releases)
@@ -10,20 +11,17 @@ go-hadolint
 
 Standalone Go package that bundles [hadolint](https://github.com/hadolint/hadolint) — the Dockerfile linter — and exposes a typed API for linting Dockerfiles from your Go code, with no system-level install required.
 
-## Features
+## Background
 
-- **Embedded hadolint binary** for `linux/amd64`, `linux/arm64`, `darwin/amd64`, `darwin/arm64`, and `windows/amd64` — extracted to memory at runtime via [`go-memexec`](https://github.com/amenzhinsky/go-memexec), no temp file on disk
-- **Automatic `$PATH` fallback** when the embedded binary is unavailable for the current platform, plus an explicit `NewHadolinterFromPATH` constructor when callers want to prefer a system install
-- **Typed JSON output** — hadolint findings parsed into Go structs (`Result`, `Finding`)
-- **Pinned configuration** — pass an existing `.hadolint.yaml` path *or* let the library serialize a typed `Config` struct to a managed temp file; either way hadolint's default config discovery is short-circuited
-- **Embedded license + third-party notices** for compliance, accessible via `License()` and `ThirdPartyNotices()`
+Tools that want to lint Dockerfiles from Go (CI orchestrators, custom linters, IDE plugins, devcontainers) usually shell out to a `hadolint` binary the user is expected to install. This package follows the same in-process pattern as [gitlab-ci-verify](https://github.com/timo-reymann/gitlab-ci-verify) embeds for ShellCheck: ship the binary with the Go module, execute it from memory, and parse JSON output into typed findings — making the package self-contained while still allowing callers to defer to a system install when they want a newer hadolint than the one embedded.
 
-## Requirements
+## Install
+
+### Requirements
 
 - Go 1.24+
 - The embedded binary works out of the box on the platforms listed above. Other platforms (FreeBSD, OpenBSD, 32-bit Linux, …) compile cleanly and fall through to `$PATH`.
 
-## Installation
 
 ```bash
 go get github.com/timo-reymann/go-hadolint
@@ -107,27 +105,19 @@ fmt.Println(hadolint.ThirdPartyNotices())  // upstream ThirdPartyNotices.txt
 
 Applications that ship the embedded binary must comply with hadolint's GPL-3.0 license — typically by surfacing these notices in an about/credits screen or alongside the distributed binary.
 
-## Motivation
+## Features
 
-Tools that want to lint Dockerfiles from Go (CI orchestrators, custom linters, IDE plugins, devcontainers) usually shell out to a `hadolint` binary the user is expected to install. This package follows the same in-process pattern as [gitlab-ci-verify](https://github.com/timo-reymann/gitlab-ci-verify) embeds for ShellCheck: ship the binary with the Go module, execute it from memory, and parse JSON output into typed findings — making the package self-contained while still allowing callers to defer to a system install when they want a newer hadolint than the one embedded.
+- **Embedded hadolint binary** for `linux/amd64`, `linux/arm64`, `darwin/amd64`, `darwin/arm64`, and `windows/amd64` — extracted to memory at runtime via [`go-memexec`](https://github.com/amenzhinsky/go-memexec), no temp file on disk
+- **Automatic `$PATH` fallback** when the embedded binary is unavailable for the current platform, plus an explicit `NewHadolinterFromPATH` constructor when callers want to prefer a system install
+- **Typed JSON output** — hadolint findings parsed into Go structs (`Result`, `Finding`)
+- **Pinned configuration** — pass an existing `.hadolint.yaml` path *or* let the library serialize a typed `Config` struct to a managed temp file; either way hadolint's default config discovery is short-circuited
+- **Embedded license + third-party notices** for compliance, accessible via `License()` and `ThirdPartyNotices()`
 
 ## Documentation
 
 API docs are published at [pkg.go.dev/github.com/timo-reymann/go-hadolint](https://pkg.go.dev/github.com/timo-reymann/go-hadolint).
 
 For hadolint's CLI flags and rule catalog, see the [upstream README](https://github.com/hadolint/hadolint).
-
-## Contributing
-
-I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
-
-- Reporting a bug
-- Discussing the current state of the code
-- Submitting a fix
-- Proposing new features
-- Becoming a maintainer
-
-To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
 
 ## Development
 
@@ -180,3 +170,18 @@ GOOS=linux   GOARCH=386   go build ./...
 
 - Shell out to a system-installed `hadolint` directly via `os/exec` — works, but ships no fallback and pushes the install burden onto every user of your tool.
 - Run the official `hadolint/hadolint` Docker image — heavyweight for a single subprocess call.
+
+## Contributing
+
+I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
+
+- Reporting a bug
+- Discussing the current state of the code
+- Submitting a fix
+- Proposing new features
+- Becoming a maintainer
+
+To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+
+## License
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
