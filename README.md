@@ -1,5 +1,10 @@
 go-hadolint
 ===
+
+<p align="center">
+	<img width="300" src="./.github/images/logo.png">
+</p>
+
 [![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/go-hadolint)](https://github.com/timo-reymann/go-hadolint/blob/main/LICENSE)
 [![GitHub Actions](https://github.com/timo-reymann/go-hadolint/actions/workflows/test.yml/badge.svg)](https://github.com/timo-reymann/go-hadolint/actions/workflows/test.yml)
